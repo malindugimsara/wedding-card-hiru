@@ -220,8 +220,8 @@ export const Hero = ({ onOpenInvitation, opened }: Props) => {
             }`}
           >
             {isEn
-              ? '"Two souls but with a single thought, two hearts that beat as one."'
-              : '"එකම සිතුවිල්ලකින් බැඳුණු ආත්ම දෙකක්, එකම රිද්මයකට ගැහෙන හදවත් දෙකක්."'}
+              ? '"Two lives, two hearts, joined together in friendship, united forever in love."'
+              : '"ජීවිත දෙකක්, හදවත් දෙකක්... මිතුදමින් බැඳී, ආදරයෙන් සදහටම එක්වන මොහොත.."'}
           </p>
         </motion.div>
 
