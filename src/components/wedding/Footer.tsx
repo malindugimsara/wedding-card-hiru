@@ -109,7 +109,7 @@ export const Footer = () => {
 
           <div className="flex justify-center gap-4 mt-6">
             <a
-              href={`https://wa.me/94788536767?text=${waMsg}`}
+              href={`https://wa.me/94788536767`}
               target="_blank"
               rel="noreferrer"
               aria-label="Share on WhatsApp"

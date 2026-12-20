@@ -1,41 +1,5 @@
 import { motion } from "framer-motion";
 
-// Floating petals/sparkles overlay — purely decorative
-export const FloatingPetals = ({ count = 14 }: { count?: number }) => {
-  const petals = Array.from({ length: count });
-  return (
-    <div className="pointer-events-none fixed inset-0 z-10 overflow-hidden" aria-hidden>
-      {petals.map((_, i) => {
-        const left = Math.random() * 100;
-        const duration = 12 + Math.random() * 14;
-        const delay = Math.random() * 10;
-        const size = 8 + Math.random() * 12;
-        return (
-          <span
-            key={i}
-            className="absolute top-0 animate-float-petal"
-            style={{
-              left: `${left}%`,
-              animationDuration: `${duration}s`,
-              animationDelay: `${delay}s`,
-              width: size,
-              height: size,
-            }}
-          >
-            <svg viewBox="0 0 20 20" className="w-full h-full opacity-60">
-              <path
-                d="M10 2 C 6 6, 6 14, 10 18 C 14 14, 14 6, 10 2 Z"
-                fill="hsl(var(--primary-glow))"
-                opacity="0.7"
-              />
-            </svg>
-          </span>
-        );
-      })}
-    </div>
-  );
-};
-
 export const Sparkles = ({ count = 6 }: { count?: number }) => (
   <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
     {Array.from({ length: count }).map((_, i) => (

@@ -117,7 +117,7 @@ export const Hero = ({ onOpenInvitation, opened }: Props) => {
         <Ornament className="relative z-10 text-primary/70 w-28 md:w-40 mx-auto mb-2" />
 
         {/* Couple Names: Mobile stacked, Desktop side-by-side */}
-        <div className="relative z-10 flex flex-col md:flex-row items-center justify-center gap-0 md:gap-6 my-1">
+        <div className="relative z-10 flex flex-col md:flex-row items-center justify-center gap-0 md:gap-6 my-1 ">
           <motion.h1
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -127,8 +127,8 @@ export const Hero = ({ onOpenInvitation, opened }: Props) => {
             }}
             className={`leading-[1.2] py-1 px-2 text-gold-gradient drop-shadow-sm ${
               isEn
-                ? "font-couple text-6xl sm:text-7xl md:text-8xl lg:text-[6.5rem]"
-                : "font-sinhala font-bold text-4xl sm:text-5xl md:text-6xl"
+                ? "font-couple leading-[1.2] py-1 text-6xl sm:text-7xl md:text-8xl lg:text-[6.5rem]"
+                : "font-sinhala font-bold leading-[1.5] pt-2 pb-4 text-4xl sm:text-5xl md:text-6xl"
             }`}
           >
             {isEn ? wedding.bride.en : wedding.bride.si}
@@ -152,8 +152,8 @@ export const Hero = ({ onOpenInvitation, opened }: Props) => {
             }}
             className={`leading-[1.2] py-1 px-2 text-gold-gradient drop-shadow-sm ${
               isEn
-                ? "font-couple text-6xl sm:text-7xl md:text-8xl lg:text-[6.5rem]"
-                : "font-sinhala font-bold text-4xl sm:text-5xl md:text-6xl"
+                ? "font-couple leading-[1.2] py-1 text-6xl sm:text-7xl md:text-8xl lg:text-[6.5rem]"
+                : "font-sinhala font-bold leading-[1.5] pt-2 pb-4 text-4xl sm:text-5xl md:text-6xl"
             }`}
           >
             {isEn ? wedding.groom.en : wedding.groom.si}
