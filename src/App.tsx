@@ -2,7 +2,6 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import { InviteGenerator } from "./pages/InviteGenerator.tsx";
-import { Analytics } from "@vercel/analytics/react";
 import RSVPList from "./components/wedding/RSVPList.tsx";
 import { Toaster as HotToaster } from "react-hot-toast";
 import RSVPViewerList from "./components/wedding/RSVPViewerList.tsx";
@@ -24,7 +23,6 @@ const App = () => (
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
-    <Analytics />
   </>
 );
 
