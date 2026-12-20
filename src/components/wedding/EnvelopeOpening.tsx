@@ -376,7 +376,7 @@ export const EnvelopeOpening = ({ open, onComplete }: Props) => {
         )}
 
         {/* Bottom Open the Door Action Area */}
-        <div className="relative z-20 flex flex-col items-center px-4 pointer-events-none md:translate-x-[3.2vw]">
+       <div className="relative z-20 flex flex-col items-center px-4 pointer-events-none md:-translate-x-[2.5vw]">
           {!opening && (
             <motion.button
               initial={{ opacity: 0, y: 18 }}
