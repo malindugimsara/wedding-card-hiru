@@ -3,11 +3,11 @@ export const wedding = {
   bride: { en: "Hinushi", si: "හිනුෂි" },
   groom: { en: "Pubudu", si: "පුබුදු" },
   brideParents: {
-    en: "Daughter of Mr. Gamini & Mrs. Gayani",
+    en: "Daughter of Mr. & Mrs. Gamini",
     si: "ගාමිණී මහතාගේ සහ ගයානි මහත්මියගේ ආදරණීය දියණිය",
   },
   groomParents: {
-    en: "Son of Mr. Herath & Mrs. Chandani",
+    en: "Son of Mr. & Mrs. Herath",
     si: "හේරත් මහතාගේ සහ චාන්දනී මහත්මියගේ ආදරණීය පුත්",
   },
   // 04 March 2027, Poruwa Ceremony at 10:48 AM (Sri Lanka time)
@@ -25,7 +25,7 @@ export const wedding = {
   },
 
   ceremony: {
-    title: { en: "The Poruwa Ceremony", si: "පෝරුව මංගල්‍යය" },
+    title: { en: "The Poruwa Ceremony", si: "පෝරුව චාරිත්‍රය" },
     time: "10:48 AM",
     timeSi: "පෙ.ව. 10.48",
     date: "Thursday, March 04, 2027",
@@ -54,7 +54,7 @@ export const wedding = {
     en: "Traditional",
     si: "සාම්ප්‍රදායික ඇඳුම්",
   },
-  contact: { name: "Pubudu & Hinushi", phone: "+94 717490817" }, // අවශ්‍ය නම් දුරකථන අංකය වෙනස් කරගන්න
+  contact: { name: "Hinushi", phone: "+94 717490817" }, // අවශ්‍ය නම් දුරකථන අංකය වෙනස් කරගන්න
 } as const;
 
 export type Lang = "en" | "si";

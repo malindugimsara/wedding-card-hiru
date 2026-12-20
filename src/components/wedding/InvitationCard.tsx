@@ -209,7 +209,7 @@ export const InvitationCard = () => {
               </div>
             </div>
 
-            <div className={`sm:pl-4 ${!isEn ? "font-sinhala" : "font-serif"}`}>
+            <div className={`sm:pl-4 flex flex-col justify-center ${!isEn ? "font-sinhala" : "font-serif"}`}>
               <div
                 className={`text-[10px] md:text-xs text-primary uppercase mb-1 ${
                   !isEn
@@ -220,9 +220,6 @@ export const InvitationCard = () => {
                 {isEn ? "Time" : "වේලාව"}
               </div>
               <div className="text-base md:text-lg font-semibold">
-                {isEn ? wedding.ceremony.time : wedding.ceremony.timeSi}
-              </div>
-              <div className="text-xs md:text-sm mt-1 text-foreground/70">
                 {isEn ? wedding.reception.time : wedding.reception.timeSi}
               </div>
             </div>
