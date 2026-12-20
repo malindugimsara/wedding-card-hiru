@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
-import coupleIntro from "@/assets/cute-couple.webp";
+import { useEffect, useRef, useState } from "react";
+import introDesktopVideo from "@/assets/intro-desktop.mp4";
+import introMobileVideo from "@/assets/intro-mobile.mp4";
 import { Sparkles } from "./Decorations";
 
 interface Props {
@@ -8,10 +9,45 @@ interface Props {
   duration?: number;
 }
 
-// Cinematic full-screen intro shown before the envelope.
-export const IntroScreen = ({ onComplete, duration = 3000 }: Props) => {
+// Cinematic full-screen responsive intro shown before the wedding entrance door.
+export const IntroScreen = ({ onComplete, duration = 4000 }: Props) => {
   const [visible, setVisible] = useState(true);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth < 768 : false
+  );
+
+  const isIOS =
+    typeof navigator !== "undefined" &&
+    /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  const videoSrc = isMobile ? introMobileVideo : introDesktopVideo;
+
+  // Screen size track කිරීම (Desktop 16:9 / Mobile 9:16 auto switch)
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  // Windows, Apple (iOS Safari), Android හැම එකකම Autoplay 100% වැඩ කරන්න
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.defaultMuted = true;
+    video.muted = true;
+
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Autoplay block වුණොත් error එකක් නොපෙන්වා skip කරයි
+      });
+    }
+  }, [videoSrc]);
+
+  // තත්පර 4කට පස්සේ fade-out වෙලා Door screen එකට යන්න
   useEffect(() => {
     const t = setTimeout(() => setVisible(false), duration);
     return () => clearTimeout(t);
@@ -23,84 +59,49 @@ export const IntroScreen = ({ onComplete, duration = 3000 }: Props) => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0, filter: "blur(20px)", transition: { duration: 1.1, ease: "easeInOut" } }}
-          transition={{ duration: 0.8 }}
-          className="fixed inset-0 z-[200] grid place-items-center overflow-hidden"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, hsl(40 50% 96%) 0%, hsl(38 35% 88%) 60%, hsl(32 30% 78%) 100%)",
-          }}
+          exit={
+            isIOS
+              ? { opacity: 0, transition: { duration: 0.9, ease: "easeInOut" } }
+              : {
+                  opacity: 0,
+                  filter: "blur(12px)",
+                  transition: { duration: 1.0, ease: "easeInOut" },
+                }
+          }
+          transition={{ duration: 0.7 }}
+          className="fixed inset-0 z-[200] h-[100dvh] w-full flex flex-col items-center justify-end overflow-hidden bg-[#1c1208]"
         >
-          <Sparkles count={18} />
+          {/* Full-Screen Responsive Intro Video */}
+          <video
+            key={videoSrc}
+            ref={videoRef}
+            src={videoSrc}
+            autoPlay
+            muted
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            controlsList="nodownload noplaybackrate nofullscreen"
+            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none transform-gpu"
+          />
 
-          {/* Floating petals */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            {Array.from({ length: 16 }).map((_, i) => (
-              <motion.span
-                key={i}
-                className="absolute text-2xl"
-                style={{ left: `${Math.random() * 100}%`, top: `-10%` }}
-                animate={{
-                  y: ["-10vh", "110vh"],
-                  x: [0, Math.random() * 80 - 40],
-                  rotate: [0, 360],
-                  opacity: [0, 1, 1, 0],
-                }}
-                transition={{
-                  duration: 8 + Math.random() * 6,
-                  repeat: Infinity,
-                  delay: Math.random() * 4,
-                  ease: "linear",
-                }}
-              >
-                <svg width="14" height="14" viewBox="0 0 20 20">
-                  <path
-                    d="M10 2 C 6 6, 6 14, 10 18 C 14 14, 14 6, 10 2 Z"
-                    fill="hsl(35 80% 55%)"
-                    opacity="0.7"
-                  />
-                </svg>
-              </motion.span>
-            ))}
-          </div>
+          {/* පහළ text එක හොඳට පේන්න සියුම් dark-gold gradient එකක් */}
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to top, rgba(24, 15, 6, 0.65) 0%, rgba(24, 15, 6, 0.15) 28%, transparent 55%)",
+            }}
+          />
 
-          {/* Decorative gold frame */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.4, ease: "easeOut" }}
-            className="relative max-w-[92vw] max-h-[88vh] p-3 md:p-5 rounded-[2rem]"
-            
-          >
-            <div className="">
-              <motion.img
-                src={coupleIntro}
-                alt="Bride and groom"
-                initial={{ opacity: 0, scale: 1.15 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 3.5, ease: [0.22, 1, 0.36, 1] }}
-                className="block max-h-[78vh] w-auto rounded-[1.4rem] object-contain"
-                draggable={false}
-              />
-            </div>
+          <Sparkles count={isIOS ? 8 : 14} />
 
-            {/* Soft pulsing glow ring */}
-            <motion.div
-              className="absolute inset-0 rounded-[2rem] pointer-events-none"
-              animate={{ boxShadow: [
-                "0 0 40px 0px hsl(42 90% 70% / 0.3)",
-                "0 0 90px 15px hsl(42 90% 70% / 0.55)",
-                "0 0 40px 0px hsl(42 90% 70% / 0.3)",
-              ] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </motion.div>
-
+          {/* Bottom Script Text */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.2, duration: 1 }}
-            className="absolute bottom-10 left-1/2 -translate-x-1/2 font-script text-3xl md:text-4xl text-black-gradient text-center"
+            transition={{ delay: 0.8, duration: 1 }}
+            className="relative z-10 pb-10 sm:pb-12 md:pb-14 px-4 font-script text-3xl sm:text-4xl md:text-5xl text-[#fdf3dc] drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] text-center tracking-wide"
           >
             A Love Story Begins…
           </motion.p>

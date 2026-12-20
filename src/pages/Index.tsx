@@ -10,7 +10,7 @@ import { EventDetails } from "@/components/wedding/EventDetails";
 import { Gallery } from "@/components/wedding/Gallery";
 import { SaveTheDate } from "@/components/wedding/SaveTheDate";
 import { Footer } from "@/components/wedding/Footer";
-import { FloatingPetals } from "@/components/wedding/Decorations";
+import { AmbientEffects } from "@/components/wedding/AmbientEffects";
 import { MusicPlayer } from "@/components/wedding/MusicPlayer";
 import RSVPForm from "@/components/wedding/RSVPForm";
 
@@ -46,7 +46,7 @@ const IndexInner = () => {
 
       {stage === "open" && (
         <>
-          <FloatingPetals count={12} />
+          <AmbientEffects />
           <MusicPlayer shouldPlay={true} />
           <Navbar />
         </>

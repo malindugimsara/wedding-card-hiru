@@ -1,10 +1,10 @@
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useWedding } from "@/lib/wedding-context";
 import { wedding } from "@/lib/wedding";
 import { Ornament, Sparkles } from "./Decorations";
 import heroFloral from "@/assets/hero-floral.webp";
-import swanImg from "@/assets/swam.webp";
+import ringImg from "@/assets/ring.webp";
 import { LotusDivider } from "./Ornaments";
 
 interface Props {
@@ -15,119 +15,97 @@ interface Props {
 export const Hero = ({ onOpenInvitation, opened }: Props) => {
   const { lang } = useWedding();
   const isEn = lang === "en";
-  const isIOS = typeof navigator !== "undefined" && /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const isIOS =
+    typeof navigator !== "undefined" &&
+    /iPhone|iPad|iPod/i.test(navigator.userAgent);
   const prefersReducedMotion =
     typeof window !== "undefined" &&
     typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const reduceMotion = isIOS || prefersReducedMotion;
-  const petalCount = reduceMotion ? 3 : 5;
   const sparklesCount = reduceMotion ? 10 : 19;
 
-  // Butterfly reveal එකේදී opened state එක මාරු වුණත් petals jump නොවෙන්න memoize කර ඇත
-  const petals = useMemo(
-    () =>
-      Array.from({ length: petalCount }, (_, i) => ({
-        left: `${20 * i + Math.random() * 10}%`,
-        duration: 15 + Math.random() * 10,
-      })),
-    [petalCount]
-  );
-
   useEffect(() => {
-    // Invitation එක open වුණාට පස්සෙ විතරක් scroll hint timers start කරන්න
     if (!opened) return;
 
     let resetTimer: ReturnType<typeof setTimeout>;
+    let userScrolled = false;
 
-    // Scroll hint එක දෙන function එක
+    const handleUserScroll = () => {
+      if (window.scrollY > 20) {
+        userScrolled = true;
+        clearTimeout(timer1);
+        clearTimeout(timer2);
+        clearTimeout(resetTimer);
+      }
+    };
+
     const triggerScrollHint = () => {
-      // 1. මුලින්ම පික්සල් 150ක් පහළට යන්න
+      // User දැනටමත් පහළට scroll කරලා නම් hint එක run කරන්න එපා
+      if (userScrolled || window.scrollY > 20) return;
+
       window.scrollBy({
         top: 150,
         behavior: reduceMotion ? "auto" : "smooth",
       });
 
-      // 2. මිලි තත්පර 800කට පස්සෙ ආයෙත් උඩටම එන්න
       resetTimer = setTimeout(() => {
-        window.scrollTo({
-          top: 0,
-          behavior: reduceMotion ? "auto" : "smooth",
-        });
+        if (!userScrolled) {
+          window.scrollTo({
+            top: 0,
+            behavior: reduceMotion ? "auto" : "smooth",
+          });
+        }
       }, 800);
     };
 
-    // Butterfly transition එක ඉවර වුණාට පසු තත්පර 5.5 දී පළමු වතාවට Hint එක දීම
     const timer1 = setTimeout(triggerScrollHint, 5500);
-
-    // තත්පර 10.5 දී (පළමු එකෙන් තත්පර 5කට පසු) දෙවන වතාවටත් Hint එක දීම
     const timer2 = setTimeout(triggerScrollHint, 10500);
 
-    // Component එකෙන් අයින් වෙනකොට අනවශ්‍ය ලෙස scroll වීම නැවැත්වීමට timers clear කිරීම
+    window.addEventListener("scroll", handleUserScroll, { passive: true });
+
     return () => {
       clearTimeout(timer1);
       clearTimeout(timer2);
       clearTimeout(resetTimer);
+      window.removeEventListener("scroll", handleUserScroll);
     };
   }, [reduceMotion, opened]);
 
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-gradient-soft"
+      className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden bg-gradient-soft"
     >
-      {/* Background floral (iOS OPTIMIZED: Removed mix-blend modes) */}
+      {/* Background floral (iOS OPTIMIZED) */}
       <div className="absolute inset-0 bg-transparent">
         <img
           src={heroFloral}
           alt=""
-          loading="lazy"
-          className="w-full h-full object-cover opacity-60 dark:opacity-20"
+          loading="eager"
+          className="w-full h-full object-cover opacity-55 dark:opacity-20"
           width={1536}
           height={1920}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/40 to-background/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/35 to-background/90" />
       </div>
 
       <Sparkles count={sparklesCount} />
 
-      {/* Floating Lotus Petals (iOS OPTIMIZED: Added GPU hardware acceleration) */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden isolate">
-        {petals.map((petal, i) => (
-          <motion.div
-            key={`petal-${i}`}
-            className="absolute text-rose-300/40 text-lg md:text-xl transform-gpu will-change-transform [backface-visibility:hidden]"
-            initial={{ top: "-10%", left: petal.left }}
-            animate={
-              reduceMotion
-                ? { top: "60%", opacity: 0.35 }
-                : { top: "110%", rotate: [0, 180, 360], x: [0, 30, -30, 0] }
-            }
-            transition={
-              reduceMotion
-                ? { duration: 0.01 }
-                : { duration: petal.duration, repeat: Infinity, ease: "linear" }
-            }
-          >
-            ✿
-          </motion.div>
-        ))}
-      </div>
-
-      {/* Main Content Container (Butterfly එකේ පිටිපස්සෙන් smooth zoom-in වෙලා පෙනේ) */}
+      {/* Main Content Container (Desktop single-screen fit) */}
+      {/* Main Content Container (Desktop single-screen fit) */}
       <motion.div
-        initial={reduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0.4, scale: 0.96 }}
-        animate={opened ? { opacity: 1, scale: 1 } : reduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0.4, scale: 0.96 }}
-        transition={{ duration: reduceMotion ? 0.01 : 1.4, ease: "easeOut" }}
-        className="relative container z-[50] text-center px-4 flex flex-col items-center justify-center py-16"
+        initial={{ opacity: 1, scale: 1 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="relative container z-[50] text-center px-4 flex flex-col items-center justify-center pt-20 md:pt-24 pb-6"
       >
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduceMotion ? 0.01 : 0.8 }}
-          className={`relative z-10 font-front uppercase text-primary-deep mb-6 mt-10 ${
+          className={`relative z-10 font-front uppercase text-primary-deep mb-3 ${
             isEn
-              ? "font-display text-xs md:text-base tracking-[0.3em]"
+              ? "font-display text-xs md:text-sm tracking-[0.3em]"
               : "font-sinhala text-sm md:text-base tracking-widest font-semibold"
           }`}
         >
@@ -135,73 +113,107 @@ export const Hero = ({ onOpenInvitation, opened }: Props) => {
         </motion.p>
 
         {/* Top Ornament */}
-        <LotusDivider width="w-20 sm:w-28" />
-        <Ornament className="relative z-10 text-primary/70 w-32 md:w-48 mx-auto mb-4" />
+        <LotusDivider width="w-16 sm:w-24" />
+        <Ornament className="relative z-10 text-primary/70 w-28 md:w-40 mx-auto mb-2" />
 
-        {/* Bride Name */}
-        <motion.h1
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: reduceMotion ? 0.01 : 1, delay: reduceMotion ? 0 : 0.2 }}
-          className={`relative z-10 leading-[1.3] py-3 px-2 text-gold-gradient drop-shadow-sm ${
-            isEn
-              ? "font-couple text-7xl sm:text-9xl md:text-[10rem]"
-              : "font-sinhala font-bold text-5xl sm:text-6xl md:text-7xl"
-          }`}
-        >
-          {isEn ? wedding.bride.en : wedding.bride.si}
-        </motion.h1>
+        {/* Couple Names: Mobile stacked, Desktop side-by-side */}
+        <div className="relative z-10 flex flex-col md:flex-row items-center justify-center gap-0 md:gap-6 my-1">
+          <motion.h1
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{
+              duration: reduceMotion ? 0.01 : 1,
+              delay: reduceMotion ? 0 : 0.2,
+            }}
+            className={`leading-[1.2] py-1 px-2 text-gold-gradient drop-shadow-sm ${
+              isEn
+                ? "font-couple text-6xl sm:text-7xl md:text-8xl lg:text-[6.5rem]"
+                : "font-sinhala font-bold text-4xl sm:text-5xl md:text-6xl"
+            }`}
+          >
+            {isEn ? wedding.bride.en : wedding.bride.si}
+          </motion.h1>
 
+          <motion.span
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.45 }}
+            className="font-display text-2xl sm:text-3xl md:text-5xl my-0.5 md:my-0 text-primary tracking-widest drop-shadow-sm"
+          >
+            &
+          </motion.span>
+
+          <motion.h1
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{
+              duration: reduceMotion ? 0.01 : 1,
+              delay: reduceMotion ? 0 : 0.35,
+            }}
+            className={`leading-[1.2] py-1 px-2 text-gold-gradient drop-shadow-sm ${
+              isEn
+                ? "font-couple text-6xl sm:text-7xl md:text-8xl lg:text-[6.5rem]"
+                : "font-sinhala font-bold text-4xl sm:text-5xl md:text-6xl"
+            }`}
+          >
+            {isEn ? wedding.groom.en : wedding.groom.si}
+          </motion.h1>
+        </div>
+
+        {/* Wedding Date Badge */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="relative z-10 font-display text-3xl md:text-5xl my-2 text-primary tracking-widest drop-shadow-sm"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            delay: reduceMotion ? 0 : 0.55,
+            duration: reduceMotion ? 0.01 : 0.7,
+          }}
+          className="relative z-10 flex items-center justify-center gap-3 md:gap-4 mt-2 mb-3"
         >
-          &
+          <span className="h-[1px] w-10 sm:w-16 bg-gradient-to-r from-transparent to-primary/60" />
+          <span
+            className={`text-primary-deep uppercase font-medium ${
+              isEn
+                ? "font-display text-xs sm:text-sm md:text-base tracking-[0.25em]"
+                : "font-sinhala text-sm md:text-base tracking-widest"
+            }`}
+          >
+            {isEn ? "04 • March • 2027" : "2027 මාර්තු 04"}
+          </span>
+          <span className="h-[1px] w-10 sm:w-16 bg-gradient-to-l from-transparent to-primary/60" />
         </motion.div>
 
-        {/* Groom Name */}
-        <motion.h1
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: reduceMotion ? 0.01 : 1, delay: reduceMotion ? 0 : 0.4 }}
-          className={`relative z-10 leading-[1.3] py-3 px-2 text-gold-gradient drop-shadow-sm ${
-            isEn
-              ? "font-couple text-7xl sm:text-9xl md:text-[10rem]"
-              : "font-sinhala font-bold text-5xl sm:text-6xl md:text-7xl"
-          }`}
-        >
-          {isEn ? wedding.groom.en : wedding.groom.si}
-        </motion.h1>
-
-        {/* Swan Image (iOS OPTIMIZED: Added hardware acceleration for continuous bobbing) */}
+        {/* Swan Image (Balanced size for single-screen fit) */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, y: 10 }}
+          initial={{ opacity: 0, scale: 0.85, y: 10 }}
           animate={
             reduceMotion
               ? { opacity: 1, scale: 1, y: 0 }
               : {
                   opacity: 1,
                   scale: 1,
-                  y: [0, -6, 0],
+                  y: [0, -5, 0],
                 }
           }
           transition={
             reduceMotion
               ? { duration: 0.01 }
               : {
-                  opacity: { duration: 1, delay: 0.7 },
-                  scale: { duration: 1, delay: 0.7 },
-                  y: { duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1.5 },
+                  opacity: { duration: 1, delay: 0.65 },
+                  scale: { duration: 1, delay: 0.65 },
+                  y: {
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: 1.5,
+                  },
                 }
           }
-          className="relative z-10 my-6 transform-gpu will-change-transform [backface-visibility:hidden]"
-        >
+          className="relative z-10 my-1 md:-my-2 transform-gpu will-change-transform [backface-visibility:hidden]"        >
           <img
-            src={swanImg}
-            alt="Swans with Lotus"
-            className="w-56 md:w-72 lg:w-80 object-contain drop-shadow-xl mx-auto"
+            src={ringImg}
+            alt="ring with Lotus"
+            className="w-40 sm:w-48 md:w-56 lg:w-80 object-contain drop-shadow-xl mx-auto"
           />
         </motion.div>
 
@@ -209,14 +221,17 @@ export const Hero = ({ onOpenInvitation, opened }: Props) => {
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: reduceMotion ? 0 : 1.0, duration: reduceMotion ? 0.01 : 0.5 }}
-          className="relative z-10 mt-2 mb-4 px-4 max-w-lg mx-auto"
+          transition={{
+            delay: reduceMotion ? 0 : 0.9,
+            duration: reduceMotion ? 0.01 : 0.5,
+          }}
+          className="relative z-10 mt-1 mb-3 px-4 max-w-xl mx-auto"
         >
           <p
             className={`text-foreground/80 italic ${
               isEn
-                ? "font-serif text-lg md:text-2xl leading-relaxed"
-                : "font-sinhala text-base md:text-xl leading-loose"
+                ? "font-serif text-base sm:text-lg md:text-xl leading-relaxed"
+                : "font-sinhala text-sm sm:text-base md:text-lg leading-loose"
             }`}
           >
             {isEn
@@ -227,45 +242,62 @@ export const Hero = ({ onOpenInvitation, opened }: Props) => {
 
         {/* Swipe/Scroll Hint Button */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: reduceMotion ? 0 : 1.6, duration: reduceMotion ? 0.01 : 1 }}
+          transition={{
+            delay: reduceMotion ? 0 : 1.3,
+            duration: reduceMotion ? 0.01 : 0.9,
+          }}
           onClick={() =>
-            window.scrollTo({ top: window.innerHeight, behavior: reduceMotion ? "auto" : "smooth" })
+            window.scrollTo({
+              top: window.innerHeight,
+              behavior: reduceMotion ? "auto" : "smooth",
+            })
           }
-          className="relative mt-8 cursor-pointer z-20"
+          className="relative mt-4 md:mt-5 cursor-pointer z-20"
         >
-          <div className="flex flex-col items-center px-8 py-3 rounded-[2rem] bg-white/40 backdrop-blur-md border border-primary/20 shadow-[0_4px_20px_rgba(212,175,55,0.15)] active:scale-95 transition-transform whitespace-nowrap touch-manipulation">
+          <div className="flex flex-col items-center px-7 py-2.5 rounded-[2rem] bg-white/45 backdrop-blur-md border border-primary/25 shadow-[0_4px_20px_rgba(212,175,55,0.15)] active:scale-95 transition-transform whitespace-nowrap touch-manipulation dark:bg-[#120d09] ">
             <motion.div
-              animate={reduceMotion ? { opacity: 1 } : { opacity: [0.6, 1, 0.6] }}
-              transition={
-                reduceMotion ? { duration: 0.01 } : { duration: 2, repeat: Infinity, ease: "easeInOut" }
+              animate={
+                reduceMotion ? { opacity: 1 } : { opacity: [0.6, 1, 0.6] }
               }
-              className={`text-primary font-semibold uppercase mb-1 transform-gpu ${
+              transition={
+                reduceMotion
+                  ? { duration: 0.01 }
+                  : { duration: 2, repeat: Infinity, ease: "easeInOut" }
+              }
+              className={`text-primary font-semibold uppercase mb-0.5 transform-gpu ${
                 isEn
-                  ? "font-display text-xs md:text-sm tracking-[0.2em]"
-                  : "font-sinhala text-xs md:text-sm tracking-widest"
+                  ? "font-display text-[11px] md:text-xs tracking-[0.2em]"
+                  : "font-sinhala text-xs tracking-widest"
               }`}
             >
               {isEn ? "Swipe to Explore" : "පහළට යන්න"}
             </motion.div>
 
             {/* Double Animated Chevrons */}
-            <div className="flex flex-col items-center -space-y-3.5 mt-1">
+            <div className="flex flex-col items-center -space-y-3.5 mt-0.5">
               <motion.div
                 animate={
-                  reduceMotion ? { y: 0, opacity: 1 } : { y: [0, 5, 0], opacity: [0.2, 1, 0.2] }
+                  reduceMotion
+                    ? { y: 0, opacity: 1 }
+                    : { y: [0, 5, 0], opacity: [0.2, 1, 0.2] }
                 }
                 transition={
                   reduceMotion
                     ? { duration: 0.01 }
-                    : { duration: 1.5, repeat: Infinity, ease: "easeInOut", delay: 0 }
+                    : {
+                        duration: 1.5,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: 0,
+                      }
                 }
                 className="transform-gpu will-change-transform"
               >
                 <svg
-                  width="22"
-                  height="22"
+                  width="20"
+                  height="20"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -279,18 +311,25 @@ export const Hero = ({ onOpenInvitation, opened }: Props) => {
               </motion.div>
               <motion.div
                 animate={
-                  reduceMotion ? { y: 0, opacity: 1 } : { y: [0, 5, 0], opacity: [0.2, 1, 0.2] }
+                  reduceMotion
+                    ? { y: 0, opacity: 1 }
+                    : { y: [0, 5, 0], opacity: [0.2, 1, 0.2] }
                 }
                 transition={
                   reduceMotion
                     ? { duration: 0.01 }
-                    : { duration: 1.5, repeat: Infinity, ease: "easeInOut", delay: 0.2 }
+                    : {
+                        duration: 1.5,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: 0.2,
+                      }
                 }
                 className="transform-gpu will-change-transform"
               >
                 <svg
-                  width="22"
-                  height="22"
+                  width="20"
+                  height="20"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
