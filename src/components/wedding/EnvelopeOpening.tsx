@@ -125,21 +125,20 @@ export const EnvelopeOpening = ({ open, onComplete }: Props) => {
   }, [open, progress]);
 
   // iOS Safari වල පළවෙනි frame එක (closed door) කළු නොවී පේන්න load කරලා 0.01s එකේ pause කර තබයි
+  // (phase === "idle" වෙලාවට විතරක් run වෙන නිසා click කළාම sound එක ආයේ mute වෙන්නේ නැහැ)
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || phase !== "idle") return;
 
     video.defaultMuted = true;
     video.muted = true;
 
     const handleLoadedData = () => {
-      if (phase === "idle") {
-        try {
-          video.currentTime = 0.01;
-          video.pause();
-        } catch {
-          // ignore seek errors
-        }
+      try {
+        video.currentTime = 0.01;
+        video.pause();
+      } catch {
+        // ignore seek errors
       }
     };
 
@@ -275,15 +274,18 @@ export const EnvelopeOpening = ({ open, onComplete }: Props) => {
     if (phase !== "idle") return;
     setPhase("opening");
 
-    // Door opening video එක play කරන්න (Windows / iOS / Android safe)
+    // Door opening video එක sound එක්ක play කරන්න (Windows / iOS / Android safe)
     const video = videoRef.current;
     if (video) {
-      video.muted = true;
+      video.muted = false;
+      video.volume = 0.85;
       video.currentTime = 0;
       const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
-          // Video play වෙන්න බැරි වුණත් butterfly transition එක නතර නොවී ඉදිරියට යයි
+          // Sound එක්ක block වුණොත් fallback විදිහට muted play කරන්න
+          video.muted = true;
+          video.play().catch(() => {});
         });
       }
     }

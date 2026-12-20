@@ -12,6 +12,7 @@ interface Props {
 // Cinematic full-screen responsive intro shown before the wedding entrance door.
 export const IntroScreen = ({ onComplete, duration = 4000 }: Props) => {
   const [visible, setVisible] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const [isMobile, setIsMobile] = useState(() =>
@@ -53,10 +54,32 @@ export const IntroScreen = ({ onComplete, duration = 4000 }: Props) => {
     return () => clearTimeout(t);
   }, [duration]);
 
+  // Sound toggle / unmute handler
+  const handleToggleSound = (e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    const video = videoRef.current;
+    if (!video) return;
+
+    const nextMuted = !isMuted;
+    video.muted = nextMuted;
+    if (!nextMuted) {
+      video.volume = 0.85;
+      video.play().catch(() => {});
+    }
+    setIsMuted(nextMuted);
+  };
+
+  // Screen එකේ ඕනෑම තැනක් tap කළාම sound ON කරන්න
+  const handleScreenTap = () => {
+    if (!isMuted) return;
+    handleToggleSound();
+  };
+
   return (
     <AnimatePresence onExitComplete={onComplete}>
       {visible && (
         <motion.div
+          onClick={handleScreenTap}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={
@@ -69,7 +92,7 @@ export const IntroScreen = ({ onComplete, duration = 4000 }: Props) => {
                 }
           }
           transition={{ duration: 0.7 }}
-          className="fixed inset-0 z-[200] h-[100dvh] w-full flex flex-col items-center justify-end overflow-hidden bg-[#1c1208]"
+          className="fixed inset-0 z-[200] h-[100dvh] w-full flex flex-col items-center justify-end overflow-hidden bg-[#1c1208] cursor-pointer"
         >
           {/* Full-Screen Responsive Intro Video */}
           <video
@@ -96,12 +119,59 @@ export const IntroScreen = ({ onComplete, duration = 4000 }: Props) => {
 
           <Sparkles count={isIOS ? 8 : 14} />
 
+          {/* Top-Right Tap for Sound Button */}
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.5 }}
+            onClick={handleToggleSound}
+            aria-label={isMuted ? "Enable sound" : "Mute sound"}
+            className="absolute top-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#24140a]/75 backdrop-blur-md border border-[#e5c17b]/60 text-[#fdf3dc] text-xs font-display tracking-[0.18em] uppercase shadow-[0_4px_16px_rgba(0,0,0,0.45)] hover:bg-[#2f1a0d]/90 hover:border-[#f6d992] transition-colors cursor-pointer"
+          >
+            {isMuted ? (
+              <>
+                <svg
+                  className="w-3.5 h-3.5 text-[#e5c17b]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <line x1="23" y1="9" x2="17" y2="15" />
+                  <line x1="17" y1="9" x2="23" y2="15" />
+                </svg>
+                <span>Tap for Sound</span>
+              </>
+            ) : (
+              <>
+                <svg
+                  className="w-3.5 h-3.5 text-[#e5c17b]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+                <span>Sound On</span>
+              </>
+            )}
+          </motion.button>
+
           {/* Bottom Script Text */}
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 1 }}
-            className="relative z-10 pb-10 sm:pb-12 md:pb-14 px-4 font-script text-3xl sm:text-4xl md:text-5xl text-[#fdf3dc] drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] text-center tracking-wide"
+            className="relative z-10 pb-10 sm:pb-12 md:pb-14 px-4 font-script text-3xl sm:text-4xl md:text-5xl text-[#fdf3dc] drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] text-center tracking-wide pointer-events-none"
           >
             A Love Story Begins…
           </motion.p>
