@@ -65,7 +65,7 @@ export const SaveTheDate = () => {
                 : "font-sinhala font-bold text-4xl md:text-6xl"
               }`}
           >
-            {isEn ? "Save Our Date" : "දිනය සුරකින්න"}
+            {isEn ? "Save Our Date" : "දිනය මතකයේ රදවා ගන්න"}
           </h2>
 
           <div className="relative z-10 flex justify-center mt-2 mb-2">

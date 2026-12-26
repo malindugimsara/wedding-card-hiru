@@ -236,7 +236,7 @@ export const Hero = ({ onOpenInvitation, opened }: Props) => {
           >
             {isEn
               ? '"Two lives, two hearts, joined together in friendship, united forever in love."'
-              : '"ජීවිත දෙකක්, හදවත් දෙකක්... මිතුදමින් බැඳී, ආදරයෙන් සදහටම එක්වන මොහොත.."'}
+              : '"මිතුදමින් බැඳුණු දෙහදක් සෙනෙහසේ කිරුළු පලඳා යුග දිවියට පිය නගන මොහොත ..."'}
           </p>
         </motion.div>
 

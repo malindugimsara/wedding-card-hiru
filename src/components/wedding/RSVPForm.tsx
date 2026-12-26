@@ -157,7 +157,7 @@ export default function RSVPForm() {
             >
               {isEn
                 ? "Please confirm your presence at our wedding"
-                : "අපගේ විවාහ මංගල්‍යයට ඔබගේ පැමිණීම තහවුරු කරන්න"}
+                : "අපගේ විවාහ මංගල්‍යයට ඔබගේ පැමිණීම තහවුරු කිරීම අපට පහසුවකි"}
             </p>
           </div>
 
