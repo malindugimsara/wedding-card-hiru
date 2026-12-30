@@ -109,7 +109,7 @@ export const Hero = ({ onOpenInvitation, opened }: Props) => {
               : "font-sinhala text-sm md:text-base tracking-widest font-semibold"
           }`}
         >
-          {isEn ? "You are warmly invited" : "ඔබට ආදරයෙන් ආරාධනා කරමු"}
+          {isEn ? "You are warmly invited" : "සුහඳ ආරධනයයි"}
         </motion.p>
 
         {/* Top Ornament */}
@@ -140,7 +140,7 @@ export const Hero = ({ onOpenInvitation, opened }: Props) => {
             transition={{ delay: 0.45 }}
             className="font-display text-2xl sm:text-3xl md:text-5xl my-0.5 md:my-0 text-primary tracking-widest drop-shadow-sm"
           >
-            &
+            {isEn ? "&" : "සහ" }
           </motion.span>
 
           <motion.h1

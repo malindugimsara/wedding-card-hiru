@@ -150,7 +150,7 @@ export default function RSVPForm() {
               <LotusDivider width="w-20 sm:w-28" />
             </div>
             <Ornament className="text-primary w-36 md:w-48 mx-auto mt-3 mb-4 opacity-80" />
-            <p
+            {/* <p
               className={`text-foreground/80 text-xs md:text-sm uppercase tracking-widest ${
                 !isEn ? "font-sinhala font-semibold" : "font-display"
               }`}
@@ -158,7 +158,7 @@ export default function RSVPForm() {
               {isEn
                 ? "Please confirm your presence at our wedding"
                 : "අපගේ විවාහ මංගල්‍යයට ඔබගේ පැමිණීම තහවුරු කිරීම අපට පහසුවකි"}
-            </p>
+            </p> */}
           </div>
 
           {/* Warm Champagne Gold Deadline Banner */}

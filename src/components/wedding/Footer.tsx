@@ -9,6 +9,9 @@ import orchidCorner from "@/assets/orchid-corner.webp";
 export const Footer = () => {
   const { lang } = useWedding();
   const isEn = lang === "en";
+  const nameGradientClass = `text-gold-gradient inline-block px-2 ${
+    isEn ? "leading-[1.3] py-2" : "leading-[1.5] pt-2 pb-4"
+  }`;
 
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
 
@@ -77,7 +80,7 @@ export const Footer = () => {
               : "font-sinhala font-bold text-4xl md:text-5xl"
           }`}
         >
-          <span className="text-gold-gradient py-1 px-2">
+          <span className={nameGradientClass}>
             {isEn ? wedding.bride.en : wedding.bride.si}
           </span>
 
@@ -86,10 +89,10 @@ export const Footer = () => {
             transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
             className="inline-block font-script text-primary/80 text-4xl md:text-5xl transform-gpu"
           >
-            &
+            {isEn ? "&" : "සහ"}
           </motion.span>
 
-          <span className="text-gold-gradient py-1 px-2">
+          <span className={nameGradientClass}>
             {isEn ? wedding.groom.en : wedding.groom.si}
           </span>
         </h3>

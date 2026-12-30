@@ -54,7 +54,7 @@ export const wedding = {
     en: "Traditional",
     si: "සාම්ප්‍රදායික ඇඳුම්",
   },
-  contact: { name: "Bride father", phone: "+94 718583603" }, // අවශ්‍ය නම් දුරකථන අංකය වෙනස් කරගන්න
+  contact: { name: "Bride's father", phone: "+94 718583603" }, 
 } as const;
 
 export type Lang = "en" | "si";
