@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 const links = [
   { id: "home", en: "Home", si: "මුල් පිටුව" },
   { id: "events", en: "Events", si: "උත්සව" },
-  { id: "gallery", en: "Gallery", si: "පින්තූර" },
+  { id: "gallery", en: "RSVP", si: "RSVP" },
 ];
 
 export const Navbar = () => {
