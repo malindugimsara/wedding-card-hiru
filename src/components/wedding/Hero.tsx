@@ -109,7 +109,7 @@ export const Hero = ({ onOpenInvitation, opened }: Props) => {
               : "font-sinhala text-sm md:text-base tracking-widest font-semibold"
           }`}
         >
-          {isEn ? "You are warmly invited" : "සුහඳ ආරාධනයයි...."}
+          {isEn ? "You are warmly invited" : "සුහද ආරාධනයයි...."}
         </motion.p>
 
         {/* Top Ornament */}
