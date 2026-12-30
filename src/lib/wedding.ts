@@ -17,7 +17,7 @@ export const wedding = {
   invitationHeader: { en: "Together with our families", si: "ශ්‍රී  සුබ  මංගලම්" },
   invitationWording: {
     en: "Request the honour of your presence",
-    si: "සමග අතිනත ගැනීමේ ප්‍රීතිය නිමිත්තෙන් ඔබට කෙරෙන සුහද ඇරයුමයි.",
+    si: "සමඟ අතිනත ගැනීමේ ප්‍රීතිය නිමිත්තෙන් ඔබට කෙරෙන සුහද ඇරයුමයි.",
   },
   invitedBy: {
     en: "To their wedding ceremony.",

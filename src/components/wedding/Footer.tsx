@@ -71,23 +71,27 @@ export const Footer = () => {
 
         {/* Couple Names */}
         <h3
-          className={`py-2 px-2 text-gold-gradient drop-shadow-sm flex flex-col md:flex-row items-center justify-center gap-1 md:gap-4 ${
+          className={`py-2 px-2 drop-shadow-sm flex flex-col md:flex-row items-center justify-center gap-1 md:gap-4 ${
             isEn
               ? "font-script text-5xl md:text-6xl"
               : "font-sinhala font-bold text-4xl md:text-5xl"
           }`}
         >
-          <span>{isEn ? wedding.bride.en : wedding.bride.si}</span>
+          <span className="text-gold-gradient py-1 px-2">
+            {isEn ? wedding.bride.en : wedding.bride.si}
+          </span>
 
           <motion.span
             animate={{ scale: [1, 1.08, 1] }}
             transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-            className="font-script text-primary/80 text-4xl md:text-5xl transform-gpu"
+            className="inline-block font-script text-primary/80 text-4xl md:text-5xl transform-gpu"
           >
             &
           </motion.span>
 
-          <span>{isEn ? wedding.groom.en : wedding.groom.si}</span>
+          <span className="text-gold-gradient py-1 px-2">
+            {isEn ? wedding.groom.en : wedding.groom.si}
+          </span>
         </h3>
 
         {/* Hashtag with Gold Hairlines */}
